@@ -1,235 +1,112 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { experiences } from "@/data/portfolio";
-import { MapPin, Calendar, Rocket } from "lucide-react";
 
-const softSpring = {
-  type: "spring",
-  stiffness: 100,
-  damping: 20,
-  mass: 1,
-};
+import { motion } from "framer-motion";
 
-const ExperienceSection = () => {
-  const [hoveredId, setHoveredId] = useState<string | number | null>(null);
+const experiences = [
+  {
+    period: "Jul 2026 – Present",
+    role: "Teaching Fellow (Research)",
+    organization: "Plaksha University",
+    location: "Mohali, India",
+    supervisor: "",
+    description:
+      "Assisting with teaching and coursework across undergraduate and postgraduate programmes, including Fundamentals of Computational Thinking (FM111), Search Methods in AI, Python Programming, and Program Analysis for Modern Software Tools.",
+  },
+  {
+    period: "Oct 2025 – Jun 2026",
+    role: "Data Science Intern",
+    organization: "Western Digital",
+    location: "Bengaluru, India",
+    supervisor: "Global Operations – Big Data & IoT, under Caren Kee (Director)",
+    description:
+      "Worked on industrial data analytics, predictive modelling, and AI-assisted diagnostics for global operations.",
+  },
+  {
+    period: "May 2025 – Jul 2025",
+    role: "Research Fellow",
+    organization: "Indian Institute of Science (IISc)",
+    location: "Bengaluru, India",
+    supervisor: "Honorary Prof. N. Balakrishnan",
+    description:
+      "Investigated class-imbalance handling in cybersecurity data, statistically validated improvements in evaluation metrics through hypothesis testing, and explored explainable AI.",
+  },
+  {
+    period: "2025 – 2026",
+    role: "Undergraduate Researcher",
+    organization: "Indian Institute of Information Technology (IIIT)",
+    location: "Bhagalpur, India",
+    supervisor: "Prof. Pradeep Kumar Biswal, Head of CSE",
+    description:
+      "Worked on AeroVision, an aerial surveillance system integrating YOLOv8, camera-motion compensation, and Kalman-filter-based tracking for human detection, tracking, and behaviour analysis using drone imagery.",
+  },
+  {
+    period: "May 2024 – Jul 2024",
+    role: "Research Intern",
+    organization: "Indian Institute of Technology (IIT)",
+    location: "Patna, India",
+    supervisor: "Dr. Rahul Mishra",
+    description:
+      "Developed Wi-Fi RSSI-based approaches for device-free human activity recognition and indoor tracking, focusing on posture and movement classification.",
+  },
+];
 
+export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="py-24 px-4 sm:px-6 bg-background relative overflow-hidden"
+      className="border-y border-gray-200 py-16"
     >
-      <div className="absolute top-5 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(var(--primary-rgb),0.03)_0%,transparent_70%)] pointer-events-none" />
-
-      <div className="max-w-5xl mx-auto relative z-10">
-        {/* Section Header */}
+      <div className="mx-auto max-w-6xl px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-20 text-center flex flex-col items-center justify-center"
+          transition={{ duration: 0.5 }}
         >
-          <div className="inline-flex items-center justify-center p-2 bg-primary/10 rounded-full mb-4">
-            <Rocket className="w-5 h-5 text-primary animate-pulse" />
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground tracking-tight mb-4">
-            Professional Journey
+          <h2 className="mb-12 text-2xl font-semibold tracking-tight text-gray-900">
+            Research & Professional Experience
           </h2>
-        </motion.div>
 
-        {/* Timeline Wrapper */}
-        <div className="relative">
-          {/* Vertical Timeline Line */}
-          <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 w-[2px] h-full bg-border">
-            <motion.div
-              className="w-full bg-gradient-to-b from-primary via-primary/50 to-transparent"
-              initial={{ height: 0 }}
-              whileInView={{ height: "100%" }}
-              transition={{ duration: 1.5, ease: "easeInOut" }}
-            />
-          </div>
+          <div className="space-y-10">
+            {experiences.map((item, index) => (
+              <motion.div
+                key={`${item.organization}-${item.role}`}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.08 }}
+                className="grid grid-cols-1 gap-2 md:grid-cols-[190px_1fr] md:gap-8"
+              >
+                <p className="pt-1 text-sm text-gray-500">
+                  {item.period}
+                </p>
 
-          <div className="space-y-16">
-            {experiences.map((exp, index) => {
-              const isLeft = index % 2 === 0;
-              const isHovered = hoveredId === exp.id;
+                <div>
+                  <h3 className="text-base font-semibold text-gray-900">
+                    {item.role}
+                  </h3>
 
-              const rawYear =
-                exp.period.split("–").pop()?.trim() || "";
-              const displayYear = rawYear
-                .toLowerCase()
-                .includes("present")
-                ? "2026"
-                : rawYear.slice(-4);
+                  <p className="mt-1 text-sm font-medium text-gray-700">
+                    {item.organization}
+                    <span className="font-normal text-gray-500">
+                      {" "}· {item.location}
+                    </span>
+                  </p>
 
-              return (
-                <div
-                  key={exp.id}
-                  className="relative w-full flex flex-col md:flex-row items-start md:items-center"
-                >
-                  {/* Timeline Dot */}
-                  <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 z-20">
-                    <motion.div
-                      animate={{
-                        scale: isHovered ? 1.4 : 1,
-                        backgroundColor: isHovered
-                          ? "var(--primary)"
-                          : "rgba(150,150,150,0.3)",
-                      }}
-                      transition={softSpring}
-                      className="w-4 h-4 md:w-5 md:h-5 rounded-full border-4 border-background shadow-sm"
-                    />
-                  </div>
+                  {item.supervisor && (
+                    <p className="mt-1 text-sm text-gray-500">
+                      {item.supervisor}
+                    </p>
+                  )}
 
-                  {/* LEFT SIDE */}
-                  <div className="w-full md:w-1/2 md:pr-12 pl-12 md:pl-0 flex md:justify-end">
-                    {isLeft ? (
-                      <ExperienceCard
-                        exp={exp}
-                        isHovered={isHovered}
-                        setHovered={setHoveredId}
-                      />
-                    ) : (
-                      <YearLabel
-                        year={displayYear}
-                        isHovered={isHovered}
-                        align="right"
-                      />
-                    )}
-                  </div>
-
-                  {/* RIGHT SIDE */}
-                  <div className="w-full md:w-1/2 md:pl-12 pl-12 md:pl-0 mt-8 md:mt-5 flex md:justify-start">
-                    {!isLeft ? (
-                      <ExperienceCard
-                        exp={exp}
-                        isHovered={isHovered}
-                        setHovered={setHoveredId}
-                      />
-                    ) : (
-                      <YearLabel
-                        year={displayYear}
-                        isHovered={isHovered}
-                        align="left"
-                      />
-                    )}
-                  </div>
+                  <p className="mt-3 max-w-3xl text-sm leading-7 text-gray-600">
+                    {item.description}
+                  </p>
                 </div>
-              );
-            })}
+              </motion.div>
+            ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
-};
-
-const YearLabel = ({
-  year,
-  isHovered,
-  align,
-}: {
-  year: string;
-  isHovered: boolean;
-  align: "left" | "right";
-}) => (
-  <motion.div
-    animate={{
-      x: isHovered ? (align === "left" ? 15 : -15) : 0,
-      opacity: isHovered ? 1 : 0.3,
-      scale: isHovered ? 1.1 : 1,
-    }}
-    transition={softSpring}
-    className={`hidden md:flex flex-col ${
-      align === "left"
-        ? "items-start text-left"
-        : "items-end text-right"
-    }`}
-  >
-    <span
-      className={`text-3xl font-black italic tracking-tighter font-mono leading-none ${
-        isHovered ? "text-primary" : "text-muted-foreground"
-      }`}
-    >
-      {year}
-    </span>
-  </motion.div>
-);
-
-const ExperienceCard = ({ exp, isHovered, setHovered }: any) => {
-  return (
-    <motion.div
-      onMouseEnter={() => setHovered(exp.id)}
-      onMouseLeave={() => setHovered(null)}
-      layout
-      transition={softSpring}
-      className={`relative cursor-pointer bg-card border rounded-2xl p-6 w-full shadow-sm transition-all duration-500 ${
-        isHovered
-          ? "border-primary/40 shadow-xl"
-          : "border-border"
-      }`}
-    >
-      <motion.div layout="position">
-        <h3
-          className={`text-lg sm:text-xl font-bold transition-colors duration-500 ${
-            isHovered ? "text-primary" : "text-foreground"
-          }`}
-        >
-          {exp.role}
-        </h3>
-
-        <p className="text-muted-foreground font-medium text-sm tracking-wide uppercase mt-1">
-          {exp.organization}
-        </p>
-      </motion.div>
-
-      <AnimatePresence mode="wait">
-        {isHovered && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{
-              ...softSpring,
-              opacity: { duration: 0.2 },
-            }}
-            className="overflow-hidden"
-          >
-            <div className="mt-4 pt-4 border-t border-border/50">
-              <div className="flex flex-wrap gap-3 mb-4 text-[13px] text-muted-foreground">
-                <span className="flex items-center gap-1 bg-secondary/50 px-2 py-1 rounded-md">
-                  <Calendar size={14} /> {exp.period}
-                </span>
-
-                <span className="flex items-center gap-1 bg-secondary/50 px-2 py-1 rounded-md">
-                  <MapPin size={14} /> {exp.location}
-                </span>
-              </div>
-
-              <ul className="space-y-3">
-                {exp.bullets.map(
-                  (bullet: string, i: number) => (
-                    <motion.li
-                      key={i}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{
-                        delay: i * 0.05 + 0.1,
-                      }}
-                      className="text-sm text-muted-foreground flex gap-3 leading-relaxed"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
-                      {bullet}
-                    </motion.li>
-                  )
-                )}
-              </ul>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-};
-
-export default ExperienceSection;
+}
