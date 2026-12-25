@@ -67,17 +67,7 @@ const Footer = () => {
               </div>
             </div>
 
-            {/* Right: Resume */}
-            <div className="md:pt-1">
-              <a
-                href={personalInfo.resumePath}
-                download
-                className="inline-flex items-center gap-2 rounded-md border border-gray-300 px-4 py-2 text-sm text-gray-700 transition-colors hover:border-gray-900 hover:text-gray-950"
-              >
-                <Download size={15} />
-                Download CV
-              </a>
-            </div>
+            
           </div>
 
           {/* Bottom bar */}
